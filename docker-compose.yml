@@ -1,0 +1,8 @@
+# Builds inside the image from the repository. The host does not need a dist/ folder.
+services:
+  video-light:
+    build: .
+    image: video-light
+    ports:
+      - "8080:80"
+    restart: unless-stopped

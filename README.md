@@ -65,14 +65,18 @@ npm run preview
 
 ## Docker
 
-A imagem faz o build com Node 22 e serve `dist/` com nginx na porta 80.
+`dist/` não vai no Git. No host, a partir do repositório, o Compose compila dentro da imagem (Node 22) e o nginx serve o resultado. Não é preciso ter a pasta `dist/` no servidor.
+
+```bash
+docker compose up -d --build
+```
+
+A aplicação fica em [http://127.0.0.1:8080/](http://127.0.0.1:8080/). O mesmo build pode ser feito sem o Compose:
 
 ```bash
 docker build -t video-light .
 docker run --rm -p 8080:80 video-light
 ```
-
-A aplicação fica em [http://127.0.0.1:8080/](http://127.0.0.1:8080/).
 
 ## Licença
 
